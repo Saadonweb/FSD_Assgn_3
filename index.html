@@ -3,180 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration System</title>
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
-    <!-- External CSS -->
+    <title>Assignment 3 - Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <!-- Internal CSS -->
-    <style>
-        body {
-            background-image:
-                linear-gradient(115deg, rgba(15, 38, 64, 0.88), rgba(15, 38, 64, 0.62)),
-                url("https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1600&q=80");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        h1 {
-            color: #0f2640;
-            text-align: center;
-        }
-
-        #mainSection {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(244, 250, 255, 0.92));
-            padding: 30px;
-            margin-top: 30px;
-            border-radius: 18px;
-            box-shadow: 0 30px 60px rgba(2, 16, 30, 0.18);
-        }
-    </style>
 </head>
-
 <body>
-<div class="bg-orb orb-1"></div>
-<div class="bg-orb orb-2"></div>
-<div class="bg-grid"></div>
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-grid"></div>
 
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-dark custom-nav py-3">
-  <div class="container">
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-        <i class="bi bi-mortarboard-fill"></i> Student Portal
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <main class="page-wrap">
+        <section class="hero-block">
+            <p class="hero-tag">FSDL Assignment 3</p>
+            <h1>Student Registration Portal</h1>
+            <p class="hero-sub">Student registration form with client-side validation.</p>
+        </section>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item"><a class="nav-link" href="#formSection">Register</a></li>
-        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <section class="work-area">
+            <article class="glass-card form-card">
+                <h2>Create Account</h2>
+                <p class="card-sub">Real-time student validation form</p>
 
-        <!-- Dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Courses</a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Computer Science</a></li>
-            <li><a class="dropdown-item" href="#">Mechanical</a></li>
-            <li><a class="dropdown-item" href="#">Civil</a></li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+                <form id="formSection" novalidate>
+                    <label for="username">Username</label>
+                    <input id="username" type="text" placeholder="Enter username">
+                    <small class="error-message" id="usernameError"></small>
 
-<header class="container hero-wrapper reveal">
-  <div class="hero-panel">
-    <p class="hero-chip" style="letter-spacing: 0.08em;">2026 ADMISSIONS OPEN</p>
-    <h1 class="hero-title">Student Registration Form</h1>
-    <p class="description hero-subtitle">
-      Welcome to the registration portal. Please fill all details carefully.
-    </p>
-    <a href="#formSection" class="btn btn-glow mt-2">Start Registration</a>
-  </div>
-</header>
+                    <label for="email">Email</label>
+                    <input id="email" type="text" placeholder="ab@xyz.com">
+                    <small class="error-message" id="emailError"></small>
 
-<main class="container mb-5" id="mainSection">
-    <div class="row g-4 align-items-start">
-        <div class="col-lg-7">
-            <!-- Image -->
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80"
-                 class="img-fluid rounded hero-image reveal"
-                 alt="Students">
+                    <label for="phone">Phone Number</label>
+                    <input id="phone" type="text" placeholder="10 digit number">
+                    <small class="error-message" id="phoneError"></small>
 
-            <!-- Form -->
-            <form id="formSection" class="reveal">
-                <h3 class="section-heading">Register Now</h3>
-                <div class="mb-3">
-                    <label class="form-label">Name</label>
-                    <input type="text" class="form-control custom-control" placeholder="Enter your name" required>
-                </div>
+                    <label for="password">Password</label>
+                    <input id="password" type="password" placeholder="Enter strong password">
+                    <small class="error-message" id="passwordError"></small>
 
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" class="form-control custom-control" placeholder="name@email.com">
-                </div>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input id="confirmPassword" type="password" placeholder="Re-enter password">
+                    <small class="error-message" id="confirmPasswordError"></small>
 
-                <div class="mb-3">
-                    <label class="form-label">Gender</label><br>
-                    <div class="d-flex gap-3 mt-2">
-                        <label class="gender-pill"><input type="radio" name="gender"> Male</label>
-                        <label class="gender-pill"><input type="radio" name="gender"> Female</label>
-                    </div>
-                </div>
+                    <button id="submitBtn" type="submit">Sign Up</button>
+                    <p id="formMessage"></p>
+                </form>
+            </article>
+        </section>
+    </main>
 
-                <div class="mb-3">
-                    <label class="form-label">Select Course</label>
-                    <select class="form-select custom-control">
-                        <option>B.Tech</option>
-                        <option>BCA</option>
-                        <option>MCA</option>
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Address</label>
-                    <textarea class="form-control custom-control" rows="3" placeholder="Enter your address"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary px-4">Submit</button>
-            </form>
-        </div>
-
-        <aside class="col-lg-5 d-flex flex-column gap-4">
-            <section class="side-card reveal">
-                <h3 class="section-heading">Available Courses</h3>
-                <table class="table table-bordered table-hover custom-table">
-                    <tr>
-                        <th>Course</th>
-                        <th>Duration</th>
-                        <th>Fees</th>
-                    </tr>
-                    <tr>
-                        <td>B.Tech</td>
-                        <td>4 Years</td>
-                        <td>Rs. 1,00,000</td>
-                    </tr>
-                    <tr>
-                        <td>MCA</td>
-                        <td>2 Years</td>
-                        <td>Rs. 80,000</td>
-                    </tr>
-                </table>
-            </section>
-
-            <section class="side-card reveal">
-                <h4 class="section-heading">Facilities</h4>
-                <ul class="facility-list">
-                    <li>Library</li>
-                    <li>Hostel</li>
-                    <li>Sports Complex</li>
-                </ul>
-                <a class="external-link" href="https://www.google.com" target="_blank">Visit Google <i class="bi bi-box-arrow-up-right"></i></a>
-            </section>
-        </aside>
-    </div>
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-      }
-    });
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-</script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
